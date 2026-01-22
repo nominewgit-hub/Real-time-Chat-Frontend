@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ========== META TAGS ========== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern real-time chat application with AI-powered responses">
+    <meta name="theme-color" content="#667eea">
+    <meta name="msapplication-TileColor" content="#667eea">
+    
+    <!-- ========== TITLE ========== -->
+    <title>Real-Time Chat App | Interactive Messaging Platform</title>
+    
+    <!-- ========== STYLESHEETS ========== -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- ========== PRECONNECT ========== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+    <!-- ========== MAIN CHAT APPLICATION ========== -->
+    <main class="chat-application" role="main">
+        <!-- ========== CHAT CONTAINER ========== -->
+        <article class="chat-container" role="region" aria-label="Chat interface">
+            
+            <!-- ========== HEADER SECTION ========== -->
+            <header class="chat-header" role="banner">
+                <div class="header-wrapper">
+                    <div class="header-content">
+                        <div class="header-icon" aria-hidden="true">💬</div>
+                        <div class="header-text">
+                            <h1 class="header-title"> Real-Time Chat Assistant</h1>
+                            <p class="header-subtitle">Always here to help</p>
+                        </div>
+                    </div>
+                    <button class="header-actions" aria-label="Menu options" title="More options">
+                        <span class="action-icon">⋮</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ========== MESSAGES SECTION ========== -->
+            <section class="chat-messages-section" role="region" aria-label="Chat messages">
+                <!-- Messages container with ARIA live region for screen readers -->
+                <div class="chat-box" id="chatBox" role="log" aria-live="polite" aria-label="Messages">
+                    <!-- Empty state displayed initially -->
+                    <div class="empty-state" id="emptyState" role="status">
+                        <div class="empty-icon" aria-hidden="true">👋</div>
+                        <h2 class="empty-title">Welcome to Chat!</h2>
+                        <p class="empty-subtitle">Start a conversation by typing a message below</p>
+                    </div>
+                </div>
+
+                <!-- Typing indicator -->
+                <div class="typing-indicator" id="typingIndicator" role="status" aria-label="Chat assistant is typing">
+                    <span class="typing-dot" aria-hidden="true"></span>
+                    <span class="typing-dot" aria-hidden="true"></span>
+                    <span class="typing-dot" aria-hidden="true"></span>
+                </div>
+            </section>
+
+            <!-- ========== INPUT SECTION ========== -->
+            <footer class="chat-input-section" role="contentinfo">
+                <form class="chat-input-form" onsubmit="return false;">
+                    <div class="input-wrapper">
+                        <!-- Message input field -->
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            class="message-input"
+                            placeholder="Type your message..." 
+                            autocomplete="off"
+                            aria-label="Message input field"
+                            aria-describedby="message-hint"
+                            spellcheck="true">
+                        <span id="message-hint" class="sr-only">Press Enter or click Send to submit your message</span>
+                    </div>
+                    
+                    <!-- Send button -->
+                    <button 
+                        type="button"
+                        id="sendButton" 
+                        class="send-btn"
+                        aria-label="Send message"
+                        title="Send message (or press Enter)">
+                        <span class="send-text">Send</span>
+                        <span class="send-icon" aria-hidden="true">➤</span>
+                    </button>
+                </form>
+            </footer>
+        </article>
+    </main>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="script.js" defer></script>
+</body>
+</html>
