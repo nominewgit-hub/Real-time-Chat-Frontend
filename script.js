@@ -374,11 +374,9 @@ const chatbotResponses = {
     weather: {
         keywords: ['weather', 'rain', 'sunny', 'temperature', 'forecast', 'outside'],
         responses: [
-            'It\'s sunny today! ☀️ Perfect weather for a great day!',
-            '🌤️ The weather is beautiful! Great day to be outside!',
-            '☁️ It\'s a bit cloudy, but still nice!',
-            '🌈 The weather looks perfect today!',
-            '⛅ Great weather we\'re having! Stay hydrated! 💧'
+            '🌤️ I can\'t check live weather, because my replies are scripted.',
+            '☁️ I have no weather data. A weather site will know better than I do!',
+            '⛅ I can\'t look outside, but I hope it\'s nice where you are!'
         ]
     },
     name: {
@@ -444,10 +442,10 @@ const chatbotResponses = {
     ai: {
         keywords: ['ai', 'artificial intelligence', 'robot', 'machine learning', 'algorithm'],
         responses: [
-            '🤖 AI is fascinating! I\'m a simple chatbot, but AI can do amazing things!',
+            '🤖 AI is fascinating! I\'m much simpler: I match keywords.',
             '💻 AI is transforming the world! Exciting times ahead! 🚀',
-            '🧠 Machine learning is incredible! That\'s what powers me!',
-            '⚙️ AI and algorithms help me understand and respond to you! 😊',
+            '🧠 Machine learning is incredible, but it isn\'t what powers me. I pick from a list!',
+            '⚙️ My "algorithm" is a keyword search with a random reply. 😊',
             '🔮 The future of AI is bright! What do you think? 🌟'
         ]
     },
@@ -480,12 +478,19 @@ function hideTypingIndicator() {
     typingIndicator.classList.remove('active');
 }
 
+// Whole words only, so "hi" does not match "this" and "ai" does not match "rain"
+function containsKeyword(text, keyword) {
+    const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(^|\\W)${escaped}(\\W|$)`, 'i').test(text);
+}
+
 // Function to simulate chatbot response
 function simulateChatbotResponse(userText) {
     // Disable send button while bot is responding
     sendButton.disabled = true;
     
-    const lowerText = userText.toLowerCase();
+    // Phone keyboards type a curly apostrophe
+    const normalizedText = userText.replace(/[\u2018\u2019]/g, "'");
     let botReply = null;
 
     // Check each category for matching keywords
@@ -493,7 +498,7 @@ function simulateChatbotResponse(userText) {
         if (category !== 'default') {
             const categoryData = chatbotResponses[category];
             for (const keyword of categoryData.keywords) {
-                if (lowerText.includes(keyword)) {
+                if (containsKeyword(normalizedText, keyword)) {
                     botReply = getRandomResponse(categoryData.responses);
                     break;
                 }
@@ -516,7 +521,7 @@ function simulateChatbotResponse(userText) {
     setTimeout(() => {
         hideTypingIndicator();
         addMessage(botReply, 'received');
-        sendButton.disabled = false;
+        updateSendButtonState();
     }, delay);
 }
 
@@ -593,7 +598,7 @@ function updateSendButtonState() {
 messageInput.addEventListener('input', updateSendButtonState);
 updateSendButtonState();
 
-// Clear chat utility (exposed for debugging)
+// Clear chat, from the button in the header
 function clearChat(confirmAction = true) {
     if (confirmAction && !confirm('Clear chat history? This cannot be undone.')) return;
     messages = [];
@@ -603,8 +608,7 @@ function clearChat(confirmAction = true) {
     if (emptyState) emptyState.classList.remove('hidden');
 }
 
-// Optional: expose to window for quick access in dev
-window.clearChat = clearChat;
+document.getElementById('clearButton').addEventListener('click', () => clearChat());
 
 // Initial load
 loadMessages();
